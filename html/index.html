@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>&#23453;&#21487;&#26790;&#22270;&#37492;&#25628;&#32034;</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #6c7484;
+      --line: #dbe2ed;
+      --red: #e94343;
+      --red-dark: #c92f35;
+      --blue: #2f6fd6;
+      --shadow: 0 18px 45px rgba(23, 32, 51, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 14%, rgba(47, 111, 214, 0.14), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(233, 67, 67, 0.12), transparent 24%),
+        linear-gradient(180deg, #fbfcff 0%, var(--bg) 100%);
+      padding: 32px 16px;
+    }
+
+    main {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .brand {
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .search {
+      width: min(680px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .search input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      padding: 16px 18px;
+      font-size: 18px;
+      color: var(--ink);
+      background: #f8fafd;
+      border-radius: 6px;
+    }
+
+    .search input:focus {
+      box-shadow: inset 0 0 0 2px rgba(47, 111, 214, 0.32);
+    }
+
+    .search button {
+      border: 0;
+      border-radius: 6px;
+      padding: 0 26px;
+      min-width: 112px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(180deg, var(--red), var(--red-dark));
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .search button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(201, 47, 53, 0.24);
+    }
+
+    .search button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .summary {
+      min-height: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .pokemon-card {
+      min-height: 190px;
+      display: grid;
+      grid-template-rows: 140px auto;
+      gap: 10px;
+      justify-items: center;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(23, 32, 51, 0.08);
+    }
+
+    .image-box {
+      width: 100%;
+      height: 140px;
+      display: grid;
+      place-items: center;
+      background: #f8fafd;
+      border-radius: 8px;
+    }
+
+    .image-box img {
+      max-width: 100%;
+      max-height: 126px;
+      object-fit: contain;
+    }
+
+    .pokemon-name {
+      width: 100%;
+      min-height: 24px;
+      color: var(--blue);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .pokemon-id {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .empty {
+      min-height: 240px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      background: var(--panel);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 24px 12px;
+      }
+
+      .search {
+        grid-template-columns: 1fr;
+      }
+
+      .search button {
+        min-height: 52px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="brand" aria-label="&#22270;&#37492;&#26631;&#39064;">
+      <h1>&#23453;&#21487;&#26790;&#22270;&#37492;&#25628;&#32034;</h1>
+      <p class="subtitle">&#36755;&#20837;&#21517;&#31216;&#65292;&#24555;&#36895;&#31579;&#36873;&#26412;&#22320;&#22270;&#24211;&#20013;&#30340;&#23453;&#21487;&#26790;&#22270;&#29255;</p>
+    </section>
+
+    <form class="search" id="searchForm">
+      <input id="pokemonInput" type="search" autocomplete="off" placeholder="&#20363;&#22914;&#65306;&#30382;&#21345;&#19992;&#12289;&#22937;&#34521;&#31181;&#23376;&#12289;&#21943;&#28779;&#40857;">
+      <button type="submit">&#25628;&#32034;</button>
+    </form>
+
+    <div class="summary" id="summary" aria-live="polite"></div>
+    <section class="gallery" id="gallery" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const IMAGE_FILES = [
+      "\u963f\u67cf\u602a.png",
+      "\u963f\u67cf\u86c7.png",
+      "\u5df4\u5927\u8776.png",
+      "\u5df4\u5927\u8776-1.png",
+      "\u9738\u738b\u82b1.png",
+      "\u767d\u6d77\u72ee.png",
+      "\u767e\u53d8\u602a.png",
+      "\u5b9d\u77f3\u6d77\u661f.png",
+      "\u66b4\u9ca4\u9f99.png",
+      "\u66b4\u9ca4\u9f99-1.png",
+      "\u6bd4\u6bd4\u9e1f.png",
+      "\u6ce2\u6ce2.png",
+      "\u8d85\u68a6.png",
+      "\u8d85\u68a6-1.png",
+      "\u8d85\u68a6-2.png",
+      "\u8d85\u97f3\u8760.png",
+      "\u81ed\u81ed\u82b1.png",
+      "\u81ed\u81ed\u6ce5.png",
+      "\u81ed\u81ed\u6ce5-1.png",
+      "\u81ed\u6ce5.png",
+      "\u81ed\u6ce5-1.png",
+      "\u7a7f\u5c71\u9f20.png",
+      "\u7a7f\u5c71\u9f20-1.png",
+      "\u7a7f\u5c71\u738b.png",
+      "\u7a7f\u5c71\u738b-1.png",
+      "\u523a\u7532\u8d1d.png",
+      "\u50ac\u7720\u8c98.png",
+      "\u5927\u6bd4\u9e1f.png",
+      "\u5927\u6bd4\u9e1f-1.png",
+      "\u5927\u8471\u9e2d.png",
+      "\u5927\u8471\u9e2d-1.png",
+      "\u5927\u94b3\u87f9.png",
+      "\u5927\u820c\u8d1d.png",
+      "\u5927\u820c\u5934.png",
+      "\u5927\u98df\u82b1.png",
+      "\u5927\u5ca9\u86c7.png",
+      "\u5927\u9488\u8702.png",
+      "\u5927\u9488\u8702-1.png",
+      "\u5927\u5634\u8760.png",
+      "\u5927\u5634\u96c0.png",
+      "\u5446\u5446\u517d.png",
+      "\u5446\u5446\u517d-1.png",
+      "\u5446\u58f3\u517d.png",
+      "\u5446\u58f3\u517d-1.png",
+      "\u5446\u58f3\u517d-2.png",
+      "\u888b\u517d.png",
+      "\u888b\u517d-1.png",
+      "\u86cb\u86cb.png",
+      "\u5730\u9f20.png",
+      "\u5730\u9f20-1.png",
+      "\u7535\u51fb\u517d.png",
+      "\u561f\u561f.png",
+      "\u561f\u561f\u5229.png",
+      "\u6bd2\u523a\u6c34\u6bcd.png",
+      "\u72ec\u89d2\u866b.png",
+      "\u72ec\u89d2\u7280\u725b.png",
+      "\u591a\u8fb9\u517d.png",
+      "\u591a\u523a\u83ca\u77f3\u517d.png",
+      "\u98de\u5929\u87b3\u8782.png",
+      "\u98de\u817f\u90ce.png",
+      "\u98ce\u901f\u72d7.png",
+      "\u98ce\u901f\u72d7-1.png",
+      "\u560e\u5566\u560e\u5566.png",
+      "\u560e\u5566\u560e\u5566-1.png",
+      "\u54e5\u8fbe\u9e2d.png",
+      "\u803f\u9b3c.png",
+      "\u803f\u9b3c-1.png",
+      "\u803f\u9b3c-2.png",
+      "\u602a\u529b.png",
+      "\u602a\u529b-1.png",
+      "\u9b3c\u65af.png",
+      "\u9b3c\u65af\u901a.png",
+      "\u54c8\u514b\u9f99.png",
+      "\u6d77\u523a\u9f99.png",
+      "\u6d77\u661f\u661f.png",
+      "\u8c6a\u529b.png",
+      "\u7334\u602a.png",
+      "\u80e1\u5730.png",
+      "\u80e1\u5730-1.png",
+      "\u5316\u77f3\u76d4.png",
+      "\u5316\u77f3\u7ffc\u9f99.png",
+      "\u5316\u77f3\u7ffc\u9f99-1.png",
+      "\u706b\u66b4\u7334.png",
+      "\u706b\u6050\u9f99.png",
+      "\u706b\u7130\u9e1f.png",
+      "\u706b\u7130\u9e1f-1.png",
+      "\u706b\u4f0a\u5e03.png",
+      "\u5409\u5229\u86cb.png",
+      "\u6025\u51bb\u9e1f.png",
+      "\u6025\u51bb\u9e1f-1.png",
+      "\u89d2\u91d1\u9c7c.png",
+      "\u6770\u5c3c\u9f9f.png",
+      "\u91d1\u9c7c\u738b.png",
+      "\u4e5d\u5c3e.png",
+      "\u4e5d\u5c3e-1.png",
+      "\u83ca\u77f3\u517d.png",
+      "\u5de8\u94b3\u87f9.png",
+      "\u5de8\u94b3\u87f9-1.png",
+      "\u5361\u6bd4\u517d.png",
+      "\u5361\u6bd4\u517d-1.png",
+      "\u5361\u8482\u72d7.png",
+      "\u5361\u8482\u72d7-1.png",
+      "\u5361\u62c9\u5361\u62c9.png",
+      "\u5361\u54aa\u9f9f.png",
+      "\u51ef\u7f57\u65af.png",
+      "\u51ef\u7f57\u65af-1.png",
+      "\u51ef\u897f.png",
+      "\u53ef\u8fbe\u9e2d.png",
+      "\u80af\u6cf0\u7f57.png",
+      "\u80af\u6cf0\u7f57-1.png",
+      "\u80af\u6cf0\u7f57-2.png",
+      "\u80af\u6cf0\u7f57-3.png",
+      "\u53e3\u5446\u82b1.png",
+      "\u5feb\u9f99.png",
+      "\u5feb\u62f3\u90ce.png",
+      "\u62c9\u8fbe.png",
+      "\u62c9\u8fbe-1.png",
+      "\u62c9\u666e\u62c9\u65af.png",
+      "\u62c9\u666e\u62c9\u65af-1.png",
+      "\u5587\u53ed\u82bd.png",
+      "\u96f7\u4e18.png",
+      "\u96f7\u4e18-1.png",
+      "\u96f7\u4f0a\u5e03.png",
+      "\u9ca4\u9c7c\u738b.png",
+      "\u9570\u5200\u76d4.png",
+      "\u70c8\u96c0.png",
+      "\u70c8\u7130\u9a6c.png",
+      "\u70c8\u7130\u9a6c-1.png",
+      "\u516d\u5c3e.png",
+      "\u516d\u5c3e-1.png",
+      "\u9686\u9686\u77f3.png",
+      "\u9686\u9686\u77f3-1.png",
+      "\u9686\u9686\u5ca9.png",
+      "\u9686\u9686\u5ca9-1.png",
+      "\u7eff\u6bdb\u866b.png",
+      "\u739b\u7459\u6c34\u6bcd.png",
+      "\u8513\u85e4\u602a.png",
+      "\u732b\u8001\u5927.png",
+      "\u732b\u8001\u5927-1.png",
+      "\u6bdb\u7403.png",
+      "\u68a6\u5e7b.png",
+      "\u8ff7\u5507\u59d0.png",
+      "\u8ff7\u4f60\u9f99.png",
+      "\u55b5\u55b5.png",
+      "\u55b5\u55b5-1.png",
+      "\u55b5\u55b5-2.png",
+      "\u55b5\u55b5-3.png",
+      "\u5999\u86d9\u8349.png",
+      "\u5999\u86d9\u82b1.png",
+      "\u5999\u86d9\u82b1-1.png",
+      "\u5999\u86d9\u82b1-2.png",
+      "\u5999\u86d9\u79cd\u5b50.png",
+      "\u6469\u9c81\u86fe.png",
+      "\u9b54\u5899\u4eba\u5076.png",
+      "\u9b54\u5899\u4eba\u5076-1.png",
+      "\u58a8\u6d77\u9a6c.png",
+      "\u5c3c\u591a\u540e.png",
+      "\u5c3c\u591a\u5170.png",
+      "\u5c3c\u591a\u6717.png",
+      "\u5c3c\u591a\u529b\u8bfa.png",
+      "\u5c3c\u591a\u5a1c.png",
+      "\u5c3c\u591a\u738b.png",
+      "\u6d3e\u62c9\u65af.png",
+      "\u6d3e\u62c9\u65af\u7279.png",
+      "\u80d6\u4e01.png",
+      "\u80d6\u53ef\u4e01.png",
+      "\u55b7\u706b\u9f99.png",
+      "\u55b7\u706b\u9f99-1.png",
+      "\u55b7\u706b\u9f99-2.png",
+      "\u55b7\u706b\u9f99-3.png",
+      "\u9739\u96f3\u7535\u7403.png",
+      "\u9739\u96f3\u7535\u7403-1.png",
+      "\u76ae\u5361\u4e18.png",
+      "\u76ae\u5361\u4e18-1.png",
+      "\u76ae\u53ef\u897f.png",
+      "\u76ae\u76ae.png",
+      "\u4e09\u5730\u9f20.png",
+      "\u4e09\u5730\u9f20-1.png",
+      "\u4e09\u5408\u4e00\u78c1\u602a.png",
+      "\u95ea\u7535\u9e1f.png",
+      "\u95ea\u7535\u9e1f-1.png",
+      "\u53cc\u5f39\u74e6\u65af.png",
+      "\u53cc\u5f39\u74e6\u65af-1.png",
+      "\u6c34\u7bad\u9f9f.png",
+      "\u6c34\u7bad\u9f9f-1.png",
+      "\u6c34\u7bad\u9f9f-2.png",
+      "\u6c34\u4f0a\u5e03.png",
+      "\u94c1\u7532\u86f9.png",
+      "\u94c1\u58f3\u86f9.png",
+      "\u74e6\u65af\u5f39.png",
+      "\u987d\u76ae\u96f7\u5f39.png",
+      "\u987d\u76ae\u96f7\u5f39-1.png",
+      "\u8155\u529b.png",
+      "\u868a\u9999\u541b.png",
+      "\u868a\u9999\u874c\u86aa.png",
+      "\u868a\u9999\u6cf3\u58eb.png",
+      "\u5c0f\u78c1\u602a.png",
+      "\u5c0f\u6d77\u72ee.png",
+      "\u5c0f\u706b\u9f99.png",
+      "\u5c0f\u706b\u9a6c.png",
+      "\u5c0f\u706b\u9a6c-1.png",
+      "\u5c0f\u62c9\u8fbe.png",
+      "\u5c0f\u62c9\u8fbe-1.png",
+      "\u5c0f\u62f3\u77f3.png",
+      "\u5c0f\u62f3\u77f3-1.png",
+      "\u9e2d\u5634\u706b\u517d.png",
+      "\u6930\u86cb\u6811.png",
+      "\u6930\u86cb\u6811-1.png",
+      "\u4f0a\u5e03.png",
+      "\u4f0a\u5e03-1.png",
+      "\u5f15\u68a6\u8c98\u4eba.png",
+      "\u52c7\u57fa\u62c9.png",
+      "\u8d70\u8def\u8349.png",
+      "\u94bb\u89d2\u7280\u517d.png"
+    ];
+
+    const ID_BY_NAME = {
+      "\u5999\u86d9\u79cd\u5b50": "0001",
+      "\u5999\u86d9\u8349": "0002",
+      "\u5999\u86d9\u82b1": "0003",
+      "\u5c0f\u706b\u9f99": "0004",
+      "\u706b\u6050\u9f99": "0005",
+      "\u55b7\u706b\u9f99": "0006",
+      "\u6770\u5c3c\u9f9f": "0007",
+      "\u5361\u54aa\u9f9f": "0008",
+      "\u6c34\u7bad\u9f9f": "0009",
+      "\u7eff\u6bdb\u866b": "0010",
+      "\u94c1\u7532\u86f9": "0011",
+      "\u5df4\u5927\u8776": "0012",
+      "\u72ec\u89d2\u866b": "0013",
+      "\u94c1\u58f3\u86f9": "0014",
+      "\u5927\u9488\u8702": "0015",
+      "\u6ce2\u6ce2": "0016",
+      "\u6bd4\u6bd4\u9e1f": "0017",
+      "\u5927\u6bd4\u9e1f": "0018",
+      "\u5c0f\u62c9\u8fbe": "0019",
+      "\u62c9\u8fbe": "0020",
+      "\u70c8\u96c0": "0021",
+      "\u5927\u5634\u96c0": "0022",
+      "\u963f\u67cf\u86c7": "0023",
+      "\u963f\u67cf\u602a": "0024",
+      "\u76ae\u5361\u4e18": "0025",
+      "\u96f7\u4e18": "0026",
+      "\u7a7f\u5c71\u9f20": "0027",
+      "\u7a7f\u5c71\u738b": "0028",
+      "\u5c3c\u591a\u5170": "0029",
+      "\u5c3c\u591a\u5a1c": "0030",
+      "\u5c3c\u591a\u540e": "0031",
+      "\u5c3c\u591a\u6717": "0032",
+      "\u5c3c\u591a\u529b\u8bfa": "0033",
+      "\u5c3c\u591a\u738b": "0034",
+      "\u76ae\u76ae": "0035",
+      "\u76ae\u53ef\u897f": "0036",
+      "\u516d\u5c3e": "0037",
+      "\u4e5d\u5c3e": "0038",
+      "\u80d6\u4e01": "0039",
+      "\u80d6\u53ef\u4e01": "0040",
+      "\u8d85\u97f3\u8760": "0041",
+      "\u5927\u5634\u8760": "0042",
+      "\u8d70\u8def\u8349": "0043",
+      "\u81ed\u81ed\u82b1": "0044",
+      "\u9738\u738b\u82b1": "0045",
+      "\u6d3e\u62c9\u65af": "0046",
+      "\u6d3e\u62c9\u65af\u7279": "0047",
+      "\u6bdb\u7403": "0048",
+      "\u6469\u9c81\u86fe": "0049",
+      "\u5730\u9f20": "0050",
+      "\u4e09\u5730\u9f20": "0051",
+      "\u55b5\u55b5": "0052",
+      "\u732b\u8001\u5927": "0053",
+      "\u53ef\u8fbe\u9e2d": "0054",
+      "\u54e5\u8fbe\u9e2d": "0055",
+      "\u7334\u602a": "0056",
+      "\u706b\u66b4\u7334": "0057",
+      "\u5361\u8482\u72d7": "0058",
+      "\u98ce\u901f\u72d7": "0059",
+      "\u868a\u9999\u874c\u86aa": "0060",
+      "\u868a\u9999\u541b": "0061",
+      "\u868a\u9999\u6cf3\u58eb": "0062",
+      "\u51ef\u897f": "0063",
+      "\u52c7\u57fa\u62c9": "0064",
+      "\u80e1\u5730": "0065",
+      "\u8155\u529b": "0066",
+      "\u8c6a\u529b": "0067",
+      "\u602a\u529b": "0068",
+      "\u5587\u53ed\u82bd": "0069",
+      "\u53e3\u5446\u82b1": "0070",
+      "\u5927\u98df\u82b1": "0071",
+      "\u739b\u7459\u6c34\u6bcd": "0072",
+      "\u6bd2\u523a\u6c34\u6bcd": "0073",
+      "\u5c0f\u62f3\u77f3": "0074",
+      "\u9686\u9686\u77f3": "0075",
+      "\u9686\u9686\u5ca9": "0076",
+      "\u5c0f\u706b\u9a6c": "0077",
+      "\u70c8\u7130\u9a6c": "0078",
+      "\u5446\u5446\u517d": "0079",
+      "\u5446\u58f3\u517d": "0080",
+      "\u5c0f\u78c1\u602a": "0081",
+      "\u4e09\u5408\u4e00\u78c1\u602a": "0082",
+      "\u5927\u8471\u9e2d": "0083",
+      "\u561f\u561f": "0084",
+      "\u561f\u561f\u5229": "0085",
+      "\u5c0f\u6d77\u72ee": "0086",
+      "\u767d\u6d77\u72ee": "0087",
+      "\u81ed\u6ce5": "0088",
+      "\u81ed\u81ed\u6ce5": "0089",
+      "\u5927\u820c\u8d1d": "0090",
+      "\u523a\u7532\u8d1d": "0091",
+      "\u9b3c\u65af": "0092",
+      "\u9b3c\u65af\u901a": "0093",
+      "\u803f\u9b3c": "0094",
+      "\u5927\u5ca9\u86c7": "0095",
+      "\u50ac\u7720\u8c98": "0096",
+      "\u5f15\u68a6\u8c98\u4eba": "0097",
+      "\u5927\u94b3\u87f9": "0098",
+      "\u5de8\u94b3\u87f9": "0099",
+      "\u9739\u96f3\u7535\u7403": "0100",
+      "\u987d\u76ae\u96f7\u5f39": "0101",
+      "\u86cb\u86cb": "0102",
+      "\u6930\u86cb\u6811": "0103",
+      "\u5361\u62c9\u5361\u62c9": "0104",
+      "\u560e\u5566\u560e\u5566": "0105",
+      "\u98de\u817f\u90ce": "0106",
+      "\u5feb\u62f3\u90ce": "0107",
+      "\u5927\u820c\u5934": "0108",
+      "\u74e6\u65af\u5f39": "0109",
+      "\u53cc\u5f39\u74e6\u65af": "0110",
+      "\u72ec\u89d2\u7280\u725b": "0111",
+      "\u94bb\u89d2\u7280\u517d": "0112",
+      "\u5409\u5229\u86cb": "0113",
+      "\u8513\u85e4\u602a": "0114",
+      "\u888b\u517d": "0115",
+      "\u58a8\u6d77\u9a6c": "0116",
+      "\u6d77\u523a\u9f99": "0117",
+      "\u89d2\u91d1\u9c7c": "0118",
+      "\u91d1\u9c7c\u738b": "0119",
+      "\u6d77\u661f\u661f": "0120",
+      "\u5b9d\u77f3\u6d77\u661f": "0121",
+      "\u9b54\u5899\u4eba\u5076": "0122",
+      "\u98de\u5929\u87b3\u8782": "0123",
+      "\u8ff7\u5507\u59d0": "0124",
+      "\u7535\u51fb\u517d": "0125",
+      "\u9e2d\u5634\u706b\u517d": "0126",
+      "\u51ef\u7f57\u65af": "0127",
+      "\u80af\u6cf0\u7f57": "0128",
+      "\u9ca4\u9c7c\u738b": "0129",
+      "\u66b4\u9ca4\u9f99": "0130",
+      "\u62c9\u666e\u62c9\u65af": "0131",
+      "\u767e\u53d8\u602a": "0132",
+      "\u4f0a\u5e03": "0133",
+      "\u6c34\u4f0a\u5e03": "0134",
+      "\u96f7\u4f0a\u5e03": "0135",
+      "\u706b\u4f0a\u5e03": "0136",
+      "\u591a\u8fb9\u517d": "0137",
+      "\u83ca\u77f3\u517d": "0138",
+      "\u591a\u523a\u83ca\u77f3\u517d": "0139",
+      "\u5316\u77f3\u76d4": "0140",
+      "\u9570\u5200\u76d4": "0141",
+      "\u5316\u77f3\u7ffc\u9f99": "0142",
+      "\u5361\u6bd4\u517d": "0143",
+      "\u6025\u51bb\u9e1f": "0144",
+      "\u95ea\u7535\u9e1f": "0145",
+      "\u706b\u7130\u9e1f": "0146",
+      "\u8ff7\u4f60\u9f99": "0147",
+      "\u54c8\u514b\u9f99": "0148",
+      "\u5feb\u9f99": "0149",
+      "\u8d85\u68a6": "0150",
+      "\u68a6\u5e7b": "0151"
+    };
+
+    const TEXT = {
+      all: "\u5df2\u5c55\u793a\u5168\u90e8 {count} \u5f20\u56fe\u7247",
+      found: "\u5df2\u627e\u5230 {count} \u5f20\u5339\u914d\u56fe\u7247",
+      empty: "\u6ca1\u6709\u627e\u5230\u5339\u914d\u7684\u56fe\u7247"
+    };
+
+    const form = document.querySelector("#searchForm");
+    const input = document.querySelector("#pokemonInput");
+    const summary = document.querySelector("#summary");
+    const gallery = document.querySelector("#gallery");
+
+    function normalizeName(value) {
+      return value.trim().replace(/\s+/g, "").toLowerCase();
+    }
+
+    function getDisplayName(fileName) {
+      return fileName.replace(/\.png$/i, "");
+    }
+
+    function getBaseName(fileName) {
+      return getDisplayName(fileName).replace(/-\d+$/i, "");
+    }
+
+    function getPokemonId(fileName) {
+      return ID_BY_NAME[getBaseName(fileName)] || "9999";
+    }
+
+    function isVariantImage(fileName) {
+      return getDisplayName(fileName) !== getBaseName(fileName);
+    }
+
+    function getImageSrc(fileName) {
+      const specialPath = isVariantImage(fileName) ? "special/" : "";
+      return `../assert/${getPokemonId(fileName)}/${specialPath}${encodeURIComponent(fileName)}`;
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      }[char]));
+    }
+
+    function createCard(fileName) {
+      const name = getDisplayName(fileName);
+      const safeName = escapeHtml(name);
+      const id = getPokemonId(fileName);
+
+      return `
+        <article class="pokemon-card">
+          <div class="image-box">
+            <img src="${getImageSrc(fileName)}" alt="${safeName}" loading="lazy">
+          </div>
+          <div class="pokemon-id">${id}</div>
+          <div class="pokemon-name">${safeName}</div>
+        </article>
+      `;
+    }
+
+    const ORDERED_IMAGE_FILES = [...IMAGE_FILES].sort((left, right) => {
+      const idCompare = getPokemonId(left).localeCompare(getPokemonId(right));
+      return idCompare || left.localeCompare(right, "zh-CN", { numeric: true });
+    });
+
+    const DEFAULT_IMAGE_FILES = ORDERED_IMAGE_FILES.filter((fileName) => {
+      const id = getPokemonId(fileName);
+      return !isVariantImage(fileName) && !ORDERED_IMAGE_FILES.some((otherFileName) => {
+        return getPokemonId(otherFileName) === id
+          && !isVariantImage(otherFileName)
+          && otherFileName.localeCompare(fileName, "zh-CN", { numeric: true }) < 0;
+      });
+    });
+
+    function renderGallery(files, keyword) {
+      if (files.length === 0) {
+        summary.textContent = TEXT.empty;
+        gallery.innerHTML = `<div class="empty">${TEXT.empty}</div>`;
+        return;
+      }
+
+      summary.textContent = keyword
+        ? TEXT.found.replace("{count}", files.length)
+        : TEXT.all.replace("{count}", files.length);
+      gallery.innerHTML = files.map(createCard).join("");
+    }
+
+    function filterImages() {
+      const keyword = normalizeName(input.value);
+      const files = keyword
+        ? DEFAULT_IMAGE_FILES.filter((fileName) => normalizeName(getDisplayName(fileName)).includes(keyword))
+        : DEFAULT_IMAGE_FILES;
+
+      renderGallery(files, keyword);
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      filterImages();
+    });
+
+    input.addEventListener("input", filterImages);
+    renderGallery(DEFAULT_IMAGE_FILES, "");
+  </script>
+</body>
+</html>
