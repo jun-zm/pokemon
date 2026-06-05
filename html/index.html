@@ -56,7 +56,7 @@
       width: min(680px, 100%);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr auto auto;
       gap: 10px;
       padding: 10px;
       background: var(--panel);
@@ -104,6 +104,18 @@
       box-shadow: none;
     }
 
+    .style-toggle {
+      background: linear-gradient(180deg, var(--blue), #2559aa);
+    }
+
+    .style-toggle:hover {
+      box-shadow: 0 10px 20px rgba(47, 111, 214, 0.24);
+    }
+
+    .style-toggle[aria-pressed="true"] {
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7), 0 10px 20px rgba(47, 111, 214, 0.24);
+    }
+
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -143,6 +155,10 @@
       max-width: 100%;
       max-height: 126px;
       object-fit: contain;
+    }
+
+    .gallery.is-pixel .image-box img {
+      image-rendering: pixelated;
     }
 
     .pokemon-tooltip {
@@ -284,6 +300,7 @@
     <form class="search" id="searchForm">
       <input id="pokemonInput" type="search" autocomplete="off" placeholder="&#20363;&#22914;&#65306;&#30382;&#21345;&#19992;&#12289;&#22937;&#34521;&#31181;&#23376;&#12289;&#21943;&#28779;&#40857;">
       <button type="submit">&#25628;&#32034;</button>
+      <button class="style-toggle" id="styleToggle" type="button" aria-pressed="false">&#39118;&#26684;&#20999;&#25442;</button>
     </form>
 
     <section class="gallery" id="gallery" aria-live="polite"></section>
@@ -666,12 +683,14 @@
 
     const form = document.querySelector("#searchForm");
     const input = document.querySelector("#pokemonInput");
+    const styleToggle = document.querySelector("#styleToggle");
     const gallery = document.querySelector("#gallery");
     const pokemonTooltip = document.querySelector("#pokemonTooltip");
     const pokemonInfoById = new Map();
     let activeTooltipCard = null;
     let currentFiles = [];
     let currentKeyword = "";
+    let isPixelStyle = false;
 
     function normalizeName(value) {
       return value.trim().replace(/\s+/g, "").toLowerCase();
@@ -694,6 +713,10 @@
     }
 
     function getImageSrc(fileName) {
+      if (isPixelStyle) {
+        return `../assert/${getPokemonId(fileName)}/pixel/${encodeURIComponent(`${getBaseName(fileName)}.png`)}`;
+      }
+
       const specialPath = isVariantImage(fileName) ? "special/" : "";
       return `../assert/${getPokemonId(fileName)}/${specialPath}${encodeURIComponent(fileName)}`;
     }
@@ -918,6 +941,7 @@
       currentFiles = files;
       currentKeyword = keyword;
       hidePokemonTooltip();
+      gallery.classList.toggle("is-pixel", isPixelStyle);
 
       if (files.length === 0) {
         gallery.innerHTML = `<div class="empty">${EMPTY_TEXT}</div>`;
@@ -942,6 +966,12 @@
     });
 
     input.addEventListener("input", filterImages);
+    styleToggle.addEventListener("click", () => {
+      isPixelStyle = !isPixelStyle;
+      styleToggle.setAttribute("aria-pressed", String(isPixelStyle));
+      renderGallery(currentFiles, currentKeyword);
+    });
+
     gallery.addEventListener("pointerover", (event) => {
       const imageBox = event.target.closest(".image-box");
       if (!imageBox || !gallery.contains(imageBox)) {
