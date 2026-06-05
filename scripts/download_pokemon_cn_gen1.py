@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Download Gen 1 Pokemon images and details from the official China Pokedex."""
+"""Download Pokemon images and details from the official China Pokedex."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import re
+import sys
 import time
 from dataclasses import dataclass
 from html.parser import HTMLParser
@@ -351,11 +352,19 @@ def parse_pokemon_page(html_bytes: bytes, page_url: str) -> dict[str, object]:
     }
 
 
-def assign_image_files(name: str, images: list[PokemonImage], out_dir: Path) -> None:
+def assign_image_files(
+    pokemon_id: str,
+    name: str,
+    images: list[PokemonImage],
+    out_dir: Path,
+) -> None:
     for index, image in enumerate(images):
         suffix = image_suffix(image.url)
         image_name = name if index == 0 else f"{name}-{index}"
-        image.file = (out_dir / safe_filename(image_name, suffix)).as_posix()
+        image_dir = out_dir / pokemon_id
+        if index > 0:
+            image_dir = image_dir / "special"
+        image.file = (image_dir / safe_filename(image_name, suffix)).as_posix()
 
 
 def download_images(images: list[PokemonImage], overwrite: bool) -> None:
@@ -388,10 +397,33 @@ def pokemon_to_json(pokemon: dict[str, object]) -> dict[str, object]:
 
 def clear_outputs(out_dir: Path, json_path: Path) -> None:
     if out_dir.exists():
-        for path in out_dir.glob("*.png"):
+        for path in out_dir.glob("*/**/*.png"):
             path.unlink()
     if json_path.exists():
         json_path.unlink()
+
+
+def load_existing_records(json_path: Path) -> list[dict[str, object]]:
+    if not json_path.exists():
+        return []
+    return json.loads(json_path.read_text(encoding="utf-8"))
+
+
+def write_records(records: list[dict[str, object]], json_path: Path) -> None:
+    records.sort(key=lambda item: int(str(item["id"])))
+    temp_path = json_path.with_suffix(json_path.suffix + ".tmp")
+    temp_path.write_text(
+        json.dumps(records, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    for attempt in range(5):
+        try:
+            temp_path.replace(json_path)
+            return
+        except PermissionError:
+            if attempt == 4:
+                raise
+            time.sleep(0.5 * (attempt + 1))
 
 
 def crawl_range(
@@ -405,10 +437,13 @@ def crawl_range(
     out_dir.mkdir(parents=True, exist_ok=True)
     json_path.parent.mkdir(parents=True, exist_ok=True)
 
-    records: list[dict[str, object]] = []
+    records_by_id: dict[str, dict[str, object]] = {
+        str(record["id"]).zfill(4): record for record in load_existing_records(json_path)
+    }
     for number in range(start, start + limit):
         page_url = POKEDEX_URL.format(number=number)
         pokemon = parse_pokemon_page(fetch(page_url), page_url)
+        pokemon_id = str(pokemon.get("id") or f"{number:04d}").zfill(4)
         name = str(pokemon.get("name", "")).strip()
         if not name:
             raise ValueError(f"could not find Pokemon name for {number:04d}")
@@ -417,27 +452,27 @@ def crawl_range(
         if not isinstance(images, list) or not images:
             raise ValueError(f"could not find Pokemon images for {number:04d} {name}")
 
-        assign_image_files(name, images, out_dir)
+        pokemon["id"] = pokemon_id
+        assign_image_files(pokemon_id, name, images, out_dir)
         download_images(images, overwrite)
         record = pokemon_to_json(pokemon)
-        records.append(record)
+        records_by_id[pokemon_id] = record
+        write_records(list(records_by_id.values()), json_path)
         print(f"saved data {record['id']} {record['name']} ({len(images)} image(s))")
 
         if sleep_seconds > 0 and number < start + limit - 1:
             time.sleep(sleep_seconds)
 
-    records.sort(key=lambda item: int(str(item["id"])))
-    json_path.write_text(
-        json.dumps(records, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    return records
+    return list(records_by_id.values())
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+
     parser = argparse.ArgumentParser(
         description=(
-            "Download official China Pokedex images by number and write details "
+            "Download official China Pokedex images by number and merge details "
             "to data/poken.json."
         )
     )

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -38,6 +39,9 @@ def fetch(url: str, retries: int = 3) -> bytes:
 
 
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+
     pokemon_list = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     downloaded = 0
     skipped = 0
